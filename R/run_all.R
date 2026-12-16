@@ -9,9 +9,9 @@
 # the version of every package the scripts use, is written to
 # ../output/sessionInfo.txt.
 #
-# No network access is needed: scripts 11, 22 and 37 read World Bank data
-# through the WDI package only if their extract is missing from
-# ../data.
+# No network access is needed: scripts 11, 22, 37 and 43 read World
+# Bank data through the WDI package only if their extract is missing
+# from ../data.
 #
 # R messages are produced in English (LANGUAGE=en) whatever the
 # locale of the machine; this affects the logs only.
@@ -32,7 +32,7 @@ STEPS <- c(
   "10_publication_plots.R"   , # Supplementary Figures S5, S6
   "11_shock_variables.R"     , # HIV prevalence and homicide rate
   "15_gmm_robustness.R"      , # System GMM with and without year effects
-  "16_longrun.R"             , # Table 4, long-run multipliers, Fieller sets
+  "16_longrun.R"             , # Table 2, long-run multipliers, Fieller sets
   "17_ilr_sysgmm.R"          , # System GMM on the ILR coordinates
   "18_zeros.R"               , # zeros in the simplex, detection limit
   "19_inference.R"           , # within/between SD, MDE, equivalence tests
@@ -43,26 +43,32 @@ STEPS <- c(
   "24_bayes.R"               , # Bayesian hierarchical model
   "25_missingness.R"         , # missingness, gaps, inclusion rule
   "26_lsdvc.R"               , # Kiviet-Bruno bias correction
-  "27_table2.R"              , # Table 2
-  "28_figures.R"             , # Figures 1, 2 and S7-S12
+  "27_table2.R"              , # Supplementary Table S2
+  "28_figures.R"             , # Figures 1, 2, S7-S12; Supplementary Table S3
   "29_text_numbers.R"        , # numbers quoted in the text, Table 1 body
   "30_outlier.R"             , # Central African Republic 2009
   "31_ar3.R"                 , # the AR(3) rejection
   "32_simplex_evidence.R"    , # information criteria, raw shares against ILR
-  "33_latex_tables.R"        , # LaTeX for Tables 1 and 4
+  "33_latex_tables.R"        , # LaTeX for Tables 1 and 2
   "35_hiv.R"                 , # HIV samples A, B, C; Supplementary Table S1
   "36_fwl.R"                 , # what the year effects take out of static FE
-  "37_total_spending.R"      , # total health spending per head; Table 4
+  "37_total_spending.R"      , # total health spending per head; Table 3
   "38_income.R"              , # public share by income group in 2000
-  "39_planning.R"            , # a planned ten-point shift; Table 5
+  "40_immunisation.R"        , # immunisation by end year; Suppl. Table S4
+  "41_feedback.R"            , # lead test, feedback, bias sensitivity; S5
+  "42_cross_dependence.R"    , # CD tests, CCE, region-year effects; S6
+  "43_death_registration.R"  , # complete death registration; S7
+  "39_planning.R"            , # a planned ten-point shift
+  "44_figure3.R"             , # Figure 3, from the output of 39
   "34_summary.R"               # headline numbers and samples, from the above
 )
 
 # Order constraints: 01 before everything; 02 before 03, 08, 09; 03
 # before 05; 04 and 08 before 32; 08 and 09 before 10; 11 before 15,
 # 24, 27, 29, 33, 34 and 35; 16 before 19, 28 and 29; 18, 19, 23, 24
-# and 26 before 28; 28 before 29; 34 last. 37 and 38 need only 01;
-# 39 reads the output of 16, 21, 26, 35, 37 and 38.
+# and 26 before 28; 28 before 29; 34 last. 37, 38 and 40 to 43 need
+# only 01; 39 reads the output of 16, 21, 26, 35, 37, 38 and 43, and
+# 44 the output of 39.
 
 t0 <- Sys.time()
 for (f in STEPS) {

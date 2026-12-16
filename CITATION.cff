@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this material, please cite it as below, together with the article it accompanies."
 type: dataset
-title: "Replication data and code for \"Public health financing and life expectancy: Within-country evidence and implications for planning\""
+title: "Replication data and code for \"Short-run bounds and long-run uncertainty in the association between public financing of health and life expectancy\""
 version: 1.1.0
 authors:
   - family-names: Gnasso

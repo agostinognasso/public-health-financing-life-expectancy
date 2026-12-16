@@ -1,0 +1,139 @@
+"iso3c","region","dreg_median","dreg_years","complete"
+"AGO","Sub-Saharan Africa",NA,NA,FALSE
+"ALB","Europe & Central Asia",53,3,FALSE
+"ARE","Middle East & North Africa",87,3,FALSE
+"ARG","Latin America & Caribbean",99.95,4,TRUE
+"ARM","Europe & Central Asia",76,3,FALSE
+"AUS","East Asia & Pacific",99.7,4,TRUE
+"AUT","Europe & Central Asia",100,4,TRUE
+"BEL","Europe & Central Asia",100,4,TRUE
+"BEN","Sub-Saharan Africa",NA,NA,FALSE
+"BFA","Sub-Saharan Africa",NA,NA,FALSE
+"BGR","Europe & Central Asia",100,3,TRUE
+"BHR","Middle East & North Africa",94.6,3,TRUE
+"BHS","Latin America & Caribbean",91,4,TRUE
+"BIH","Europe & Central Asia",92,2,TRUE
+"BLR","Europe & Central Asia",100,4,TRUE
+"BLZ","Latin America & Caribbean",99.35,4,TRUE
+"BOL","Latin America & Caribbean",NA,NA,FALSE
+"BRA","Latin America & Caribbean",93,4,TRUE
+"BRN","East Asia & Pacific",96.3,4,TRUE
+"BTN","South Asia",NA,NA,FALSE
+"BWA","Sub-Saharan Africa",NA,NA,FALSE
+"CAF","Sub-Saharan Africa",NA,NA,FALSE
+"CAN","North America",100,4,TRUE
+"CHE","Europe & Central Asia",100,5,TRUE
+"CHL","Latin America & Caribbean",97.15,4,TRUE
+"CIV","Sub-Saharan Africa",NA,NA,FALSE
+"CMR","Sub-Saharan Africa",NA,NA,FALSE
+"COD","Sub-Saharan Africa",NA,NA,FALSE
+"COG","Sub-Saharan Africa",NA,NA,FALSE
+"COL","Latin America & Caribbean",95.55,4,TRUE
+"COM","Sub-Saharan Africa",NA,NA,FALSE
+"CPV","Sub-Saharan Africa",93,1,TRUE
+"CRI","Latin America & Caribbean",90.7,4,TRUE
+"CUB","Latin America & Caribbean",98.9,4,TRUE
+"CYP","Europe & Central Asia",84.05,4,FALSE
+"CZE","Europe & Central Asia",100,3,TRUE
+"DEU","Europe & Central Asia",100,3,TRUE
+"DNK","Europe & Central Asia",99.25,4,TRUE
+"DOM","Latin America & Caribbean",57.45,4,FALSE
+"DZA","Middle East & North Africa",NA,NA,FALSE
+"ECU","Latin America & Caribbean",81,4,FALSE
+"EGY","Middle East & North Africa",94,3,TRUE
+"ESP","Europe & Central Asia",100,4,TRUE
+"EST","Europe & Central Asia",100,3,TRUE
+"FIN","Europe & Central Asia",100,4,TRUE
+"FRA","Europe & Central Asia",100,4,TRUE
+"GAB","Sub-Saharan Africa",NA,NA,FALSE
+"GBR","Europe & Central Asia",100,4,TRUE
+"GEO","Europe & Central Asia",88.4,4,FALSE
+"GHA","Sub-Saharan Africa",NA,NA,FALSE
+"GIN","Sub-Saharan Africa",NA,NA,FALSE
+"GMB","Sub-Saharan Africa",NA,NA,FALSE
+"GNB","Sub-Saharan Africa",NA,NA,FALSE
+"GNQ","Sub-Saharan Africa",NA,NA,FALSE
+"GRC","Europe & Central Asia",100,4,TRUE
+"GTM","Latin America & Caribbean",91.45,4,TRUE
+"HND","Latin America & Caribbean",15.5,2,FALSE
+"HRV","Europe & Central Asia",100,3,TRUE
+"HUN","Europe & Central Asia",100,3,TRUE
+"IDN","East Asia & Pacific",NA,NA,FALSE
+"IND","South Asia",9,2,FALSE
+"IRL","Europe & Central Asia",100,3,TRUE
+"IRN","Middle East & North Africa",79.15,2,FALSE
+"IRQ","Middle East & North Africa",65,2,FALSE
+"ISR","Middle East & North Africa",100,4,TRUE
+"ITA","Europe & Central Asia",100,4,TRUE
+"JPN","East Asia & Pacific",100,4,TRUE
+"KAZ","Europe & Central Asia",89,4,FALSE
+"KEN","Sub-Saharan Africa",NA,NA,FALSE
+"KGZ","Europe & Central Asia",93.5,4,TRUE
+"KHM","East Asia & Pacific",NA,NA,FALSE
+"KIR","East Asia & Pacific",87,1,FALSE
+"KOR","East Asia & Pacific",99,4,TRUE
+"LAO","East Asia & Pacific",NA,NA,FALSE
+"LBN","Middle East & North Africa",NA,NA,FALSE
+"LSO","Sub-Saharan Africa",NA,NA,FALSE
+"LTU","Europe & Central Asia",99.9,4,TRUE
+"LUX","Europe & Central Asia",99.85,4,TRUE
+"LVA","Europe & Central Asia",99.85,4,TRUE
+"MAR","Middle East & North Africa",25.9,4,FALSE
+"MDA","Europe & Central Asia",88.8,4,FALSE
+"MDG","Sub-Saharan Africa",NA,NA,FALSE
+"MEX","Latin America & Caribbean",96.6,4,TRUE
+"MHL","East Asia & Pacific",NA,NA,FALSE
+"MKD","Europe & Central Asia",100,3,TRUE
+"MLI","Sub-Saharan Africa",NA,NA,FALSE
+"MLT","Middle East & North Africa",99.95,4,TRUE
+"MNE","Europe & Central Asia",100,3,TRUE
+"MNG","East Asia & Pacific",88.7,3,FALSE
+"MOZ","Sub-Saharan Africa",NA,NA,FALSE
+"MRT","Sub-Saharan Africa",NA,NA,FALSE
+"MUS","Sub-Saharan Africa",100,4,TRUE
+"NAM","Sub-Saharan Africa",NA,NA,FALSE
+"NER","Sub-Saharan Africa",NA,NA,FALSE
+"NLD","Europe & Central Asia",100,4,TRUE
+"NOR","Europe & Central Asia",100,3,TRUE
+"NPL","South Asia",NA,NA,FALSE
+"NZL","East Asia & Pacific",100,4,TRUE
+"OMN","Middle East & North Africa",80.5,2,FALSE
+"PAK","South Asia",NA,NA,FALSE
+"PAN","Latin America & Caribbean",90.15,4,TRUE
+"PER","Latin America & Caribbean",65.5,5,FALSE
+"PHL","East Asia & Pacific",90,3,TRUE
+"PLW","East Asia & Pacific",95,1,TRUE
+"POL","Europe & Central Asia",100,4,TRUE
+"PRT","Europe & Central Asia",100,4,TRUE
+"PRY","Latin America & Caribbean",81.4,4,FALSE
+"PSE","Middle East & North Africa",NA,NA,FALSE
+"ROU","Europe & Central Asia",100,4,TRUE
+"RWA","Sub-Saharan Africa",NA,NA,FALSE
+"SAU","Middle East & North Africa",46.3,2,FALSE
+"SEN","Sub-Saharan Africa",NA,NA,FALSE
+"SGP","East Asia & Pacific",74.25,4,FALSE
+"SLB","East Asia & Pacific",NA,NA,FALSE
+"SLE","Sub-Saharan Africa",NA,NA,FALSE
+"SLV","Latin America & Caribbean",77.55,4,FALSE
+"SRB","Europe & Central Asia",90,3,TRUE
+"SVK","Europe & Central Asia",100,4,TRUE
+"SVN","Europe & Central Asia",100,4,TRUE
+"SWE","Europe & Central Asia",100,5,TRUE
+"SYC","Sub-Saharan Africa",98.8,3,TRUE
+"TCD","Sub-Saharan Africa",NA,NA,FALSE
+"TGO","Sub-Saharan Africa",NA,NA,FALSE
+"TJK","Europe & Central Asia",67.6,3,FALSE
+"TLS","East Asia & Pacific",NA,NA,FALSE
+"TON","East Asia & Pacific",NA,NA,FALSE
+"TUN","Middle East & North Africa",33,2,FALSE
+"TZA","Sub-Saharan Africa",NA,NA,FALSE
+"UGA","Sub-Saharan Africa",NA,NA,FALSE
+"UKR","Europe & Central Asia",99,3,TRUE
+"URY","Latin America & Caribbean",99.45,4,TRUE
+"USA","North America",98,3,TRUE
+"VEN","Latin America & Caribbean",95.9,3,TRUE
+"VNM","East Asia & Pacific",NA,NA,FALSE
+"VUT","East Asia & Pacific",NA,NA,FALSE
+"WSM","East Asia & Pacific",NA,NA,FALSE
+"ZAF","Sub-Saharan Africa",91.5,4,TRUE
+"ZWE","Sub-Saharan Africa",NA,NA,FALSE

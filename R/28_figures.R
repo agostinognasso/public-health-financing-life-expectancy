@@ -232,7 +232,7 @@ pB <- ggplot() +
                         plot.margin = margin(12, 10, 6, 0))
 
 F2 <- (pA | pB) + plot_layout(widths = c(1.35, 1)) +
-  plot_annotation(tag_levels = "A") &
+  plot_annotation(tag_levels = "a") &
   theme(plot.tag = element_text(face = "bold", size = 12))
 save_fig("Figure2", F2, 10.2, 4.4)
 

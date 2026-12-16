@@ -18,7 +18,8 @@
 #
 # Reads  output/16_sysgmm_longrun.csv, 21_exogeneity.csv,
 #        26_lsdvc.csv, 26_lsdvc_bootstrap.csv, 35_hiv.csv,
-#        37_total_spending.csv, 38_income.csv
+#        37_total_spending.csv, 38_income.csv,
+#        43_registration_longrun.csv
 # Writes output/39_planning.csv, 39_planning_table.tex
 
 source("00_common.R")
@@ -34,6 +35,7 @@ r26b <- rd("26_lsdvc_bootstrap.csv")
 r35 <- rd("35_hiv.csv")
 r37 <- rd("37_total_spending.csv")
 r38 <- rd("38_income.csv")
+r43 <- rd("43_registration_longrun.csv")
 
 row <- function(label, beta, se, alpha, f_lo, f_hi, f_type) {
   data.frame(spec = label, beta = beta, se = se, alpha = alpha,
@@ -68,6 +70,8 @@ ce <- p37("C log CHE per head (PPP), endogenous")
 cp <- p37("C log CHE per head (PPP), predetermined")
 gl <- p38("low and lower-middle income in 2000")
 gh <- p38("upper-middle and high income in 2000")
+cr <- r43[r43$group == "complete registration", ]
+stopifnot(nrow(cr) == 1)
 
 tab <- bind_rows(
   row("Reference specification",
@@ -87,7 +91,10 @@ tab <- bind_rows(
   row("Low, lower-middle income in 2000",
       gl$beta, gl$se, gl$alpha, gl$fieller90_lo, gl$fieller90_hi, gl$fieller90_type),
   row("Upper-middle, high income in 2000",
-      gh$beta, gh$se, gh$alpha, gh$fieller90_lo, gh$fieller90_hi, gh$fieller90_type)
+      gh$beta, gh$se, gh$alpha, gh$fieller90_lo, gh$fieller90_hi, gh$fieller90_type),
+  row(sprintf("Complete death registration, %d obs.", cr$n_obs),
+      cr$beta, cr$se, cr$alpha, cr$fieller90_lo, cr$fieller90_hi,
+      cr$fieller90_type)
 ) %>%
   mutate(margin_5pct = abs(beta) + z90 * se,
          shift_lo = SHIFT * (beta - z90 * se),

@@ -1,0 +1,7 @@
+"sample","residuals","CD","p","mean_abs_rho"
+"full panel","FE, country effects only",46.5288096943519,0,0.540843488241999
+"full panel","FE, country and year effects",7.00211966118209,2.52118597002669e-12,0.524704722611982
+"full panel","LSDV with lagged outcome",2.2910675290888,0.0219595083043037,0.487973863923511
+"full panel","reference System GMM shock",2.25273616166245,0.0242757894415652,0.484311361223879
+"at least 15 years","FE, country and year effects",1.67891908185167,0.0931678150968578,0.454026546790753
+"at least 15 years","reference System GMM shock",0.755084874858126,0.450198057827983,0.408856719542285

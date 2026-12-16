@@ -1,7 +1,7 @@
 # Replication material
 
-**Public health financing and life expectancy: Within-country evidence
-and implications for planning**
+**Short-run bounds and long-run uncertainty in the association between
+public financing of health and life expectancy**
 
 Agostino Gnasso, Girolamo Franchetti, Carmela Iorio, Massimiliano
 Politano. University of Naples Federico II.
@@ -15,8 +15,8 @@ extracts, with no manual step and no network access.
 
     README.md      this file
     LICENSE.txt    MIT for the code, CC BY 4.0 for data and output
-    data/          the six World Bank extracts the analysis starts from
-    R/             34 numbered scripts, the shared setup 00_common.R
+    data/          the seven World Bank extracts the analysis starts from
+    R/             39 numbered scripts, the shared setup 00_common.R
                    and the driver run_all.R
     output/        estimates and intermediate files, written by the scripts
     figures/       the figures of the article and of the Supplementary
@@ -49,10 +49,10 @@ multipliers and Fieller sets, and is sourced by the other scripts.
 
 Random numbers are seeded: `set.seed(42)` in scripts 03, 08 and 23,
 `seed = 42` for the Stan sampler in script 24, `set.seed(20260921)`
-in script 26. On the same platform and package versions a full run
+in script 26, `set.seed(20261216)` in script 41. On the same platform and package versions a full run
 reproduces the deposited CSV files exactly. On another platform the
 deterministic estimators agree to rounding error; the Markov chains of
-script 24 and the bootstrap draws of scripts 03, 08, 23 and 26 may
+script 24 and the bootstrap draws of scripts 03, 08, 23, 26 and 41 may
 differ in their last digits, because they depend on the compiler and
 on the linear algebra library.
 
@@ -61,7 +61,7 @@ transitions in the Stan fits of script 24, which the script counts and
 re-examines at adapt_delta = 0.99; PLS fits in some bootstrap draws of
 scripts 08 and 23 that do not converge within 100 iterations; warnings
 from `pgmm` on the deeper instrument sets of script 31; and the
-deprecation of `geom_errorbarh()` in ggplot2 4.0 (script 28).
+deprecation of `geom_errorbarh()` in ggplot2 4.0 (scripts 28 and 44).
 
 The number of replications of the Kiviet-Bruno parametric bootstrap
 (script 26) can be lowered for a quick check, for example
@@ -82,6 +82,9 @@ current health expenditure per head in US dollars of the 4 November
 download are identical, on every observation of the estimation panel,
 to those of the 8 April extract, so the health expenditure series come
 from the same release of the Global Health Expenditure Database.
+The extract on the completeness of death registration was downloaded
+on 16 December 2026 from the World Development Indicators release of
+11 November 2026.
 
 | File | Content |
 |---|---|
@@ -91,6 +94,7 @@ from the same release of the Global Health Expenditure Database.
 | `HOMICIDE_shock.rds` | intentional homicides per 100,000, VC.IHR.PSRC.P5, 1995-2024 |
 | `wdi_level_spending.rds` | public health spending as % of GDP (SH.XPD.GHED.GD.ZS) and per head in current US$ (SH.XPD.GHED.PC.CD), and current health expenditure as % of GDP (SH.XPD.CHEX.GD.ZS), 2000-2024 |
 | `wdi_total_spending.rds` | current health expenditure per head, PPP, current international $ (SH.XPD.CHEX.PP.CD, `CHE_PPP`), and in current US$ (SH.XPD.CHEX.PC.CD, `CHE_USD`), 2000-2024; observed for all 2350 country-years of the estimation panel |
+| `wdi_death_registration.rds` | completeness of death registration with cause-of-death information, %, SP.REG.DTHS.ZS, all economies, 2000-2024 |
 
 Variables of `df_panel_drivers.rds` used by the scripts:
 
@@ -114,12 +118,12 @@ script 01 as EXT = max(100 - PUB - PRIV, 0). The remaining columns of
 the extract are not used. The extracts keep the 144 countries, after
 removal of regional and income-group aggregates with the countrycode
 dictionary, that have at least 30 non-missing annual values of life
-expectancy and at least 15 of income (Section 3.1; script 25 re-applies
+expectancy and at least 15 of income (Methods of the article; script 25 re-applies
 the life expectancy rule on 2000-2024). The estimation panel built by
 `build_panel()` keeps the country-years with life expectancy and every
 driver observed: 2350 observations on 138 countries, 2000-2024.
 
-Scripts 11, 22 and 37 download their series through WDI only if the
+Scripts 11, 22, 37 and 43 download their series through WDI only if the
 extract is missing from `data/`. Deleting an extract therefore
 refreshes it from the current World Bank release, which will change
 the results.
@@ -132,40 +136,52 @@ objects are kept, `panel_lmer_model.rds` (script 04) and
 `panel_ilr_model.rds` (script 08), because script 32 reads them; no
 other script saves a fitted model, so a full run writes exactly the
 files deposited here. Script 33 prints the LaTeX bodies of Tables 1
-and 3 to the console; Supplementary Table S1 is written to
-`output/35_hiv_table.tex`, the body of Table 4 to
-`output/37_total_spending_table.tex` and the body of Table 5 to
-`output/39_planning_table.tex`. `output/34_headline.csv` collects the
+and 2 to the console; Supplementary Table S1 is written to
+`output/35_hiv_table.tex` and the body of Table 3 to
+`output/37_total_spending_table.tex`. The rows of Figure 3 are in
+`output/39_planning.csv`; script 39 also writes them as a LaTeX table,
+`output/39_planning_table.tex`, which the article no longer prints. `output/34_headline.csv` collects the
 numbers the article quotes most often, and `output/34_samples.csv` the
 observations and countries behind each analysis.
 
 ## What produces what
 
+The article has no numbered sections; the table names the section and
+subsection. The comments at the top of scripts 01 to 39 were written
+for an earlier version of the article and number its tables and
+sections differently: their Table 2 is Supplementary Table S3 here,
+their Table 3 is Table 2, their Table 4 is Table 3 and their Table 5
+is Figure 3; their Sections 3, 4 and 5 are the Methods and the first
+four subsections of the Results, their Section 6 the Robustness checks
+and their Section 7 the Discussion.
+
 | Article element | Script | Main output |
 |---|---|---|
 | Table 1, descriptive statistics | 33; 29, 19 | console output of 33, `29_table1_full.csv`, `19_within_between_sd.csv` |
-| Table 2, the estimator ladder | 28, from 20, 21, 26 | `28_ladder_impact.csv`, `28_ladder_longrun.csv` |
-| Table 3, System GMM and long-run multipliers | 16, 33 | `16_sysgmm_shortrun_ci.csv`, `16_sysgmm_longrun.csv` |
-| Table 4 and Section 6.1, with and without total health expenditure per head | 37 | `37_total_spending.csv`, `37_total_spending_diag.csv`, `37_total_spending_table.tex`; country-years of each sample in `37_total_spending_rows.csv` |
-| Table 5 and Section 7.1, a planned ten-point shift in the public share | 39, from 16, 21, 26, 35, 37, 38 | `39_planning.csv`, `39_planning_table.tex` |
+| Table 2, System GMM and long-run multipliers | 16, 33 | `16_sysgmm_shortrun_ci.csv`, `16_sysgmm_longrun.csv` |
+| Table 3 and Results (Robustness checks), with and without total health expenditure per head | 37 | `37_total_spending.csv`, `37_total_spending_diag.csv`, `37_total_spending_table.tex`; country-years of each sample in `37_total_spending_rows.csv` |
 | Figure 1, mixed-model coefficients | 28 | `figures/Figure1`, `28_mixed_coefficients.csv` |
-| Figure 2, the ladder on two estimands | 28, 26 | `figures/Figure2` |
-| Section 3.1, sample and regions | 34, 25 | `34_samples.csv` |
-| Section 3.2, from ILR1 to percentage points | 17 | `17_ilr_interpretive_map.csv` |
-| Section 5.1, within-country t statistics, ICC | 29 | `29_within_tstats.csv` |
-| Sections 5.2 and 5.3, long run, MDE, equivalence | 16, 19 | `19_mde.csv`, `19_mde_longrun.csv`, `19_tost.csv` |
-| Sections 5.1 and 5.2, distributed lag, exogeneity classification | 21 | `21_exogeneity.csv`, `21_dlag_cumulative.csv` |
-| Section 5.3, Kiviet-Bruno correction | 26 | `26_lsdvc.csv`, `26_lsdvc_bootstrap.csv` |
-| Section 5.2, what the year effects take out | 36 | `36_fwl.csv`, `36_fwl_periods.csv` |
-| Sections 5.2 and 6.2, the AR(3) rejection | 31 | `31_ar3_*.csv` |
-| Section 5.4, the public share by income group in 2000 | 38 | `38_income.csv`, `38_income_groups.csv` |
-| Section 6.2, the pandemic years | 20 | `20_ladder.csv`, `20_dlag_windows.csv` |
-| Section 6.2, zero treatment | 18 | `18_delta_sensitivity.csv` |
-| Section 6.1, measure of public spending | 22, 21 | `22_level_ladder.csv` |
-| Section 6.2, missingness and gaps | 25 | `25_*.csv` |
-| Section 6.2, HIV in the sample and in the model | 35 | `35_hiv*.csv` |
-| Section 6.2, the implausible outcome value | 30 | `30_outlier_influence.csv` |
-| Section 6.2, dynamic panel diagnostics | 15, 31 | `gmm_robustness_diagnostics.csv` |
+| Figure 2, the sequence of estimators on two estimands | 28, 26 | `figures/Figure2` |
+| Figure 3 and Discussion, a planned ten-point shift in the public share | 39, then 44; 39 reads 16, 21, 26, 35, 37, 38, 43 | `39_planning.csv`, `figures/Figure3` |
+| Methods (Data sources and sample), sample and regions | 34, 25 | `34_samples.csv` |
+| Methods (Financing composition), from ILR1 to percentage points | 17 | `17_ilr_interpretive_map.csv` |
+| Results (Most of the variation lies between countries), within-country t statistics, ICC | 29 | `29_within_tstats.csv` |
+| Results (Year effects remove...), distributed lag, exogeneity classification | 21 | `21_exogeneity.csv`, `21_dlag_cumulative.csv` |
+| Results (Year effects remove...), what the year effects take out | 36 | `36_fwl.csv`, `36_fwl_periods.csv` |
+| Results (Persistence is estimated imprecisely), Kiviet-Bruno correction | 26 | `26_lsdvc.csv`, `26_lsdvc_bootstrap.csv` |
+| Results (Persistence is estimated imprecisely) and Supplementary Table S4, immunisation by end year of the panel | 40 | `40_imm_endyear.csv`, `40_imm_static.csv`, `40_imm_pandemic_changes.csv` |
+| Results (The short-run effect can be bounded...), long run, MDE, equivalence | 16, 19 | `19_mde.csv`, `19_mde_longrun.csv`, `19_tost.csv` |
+| Results (The short-run effect can be bounded...), Methods (Feedback, common shocks...) and Supplementary Table S5, lead test, feedback regression, bias sensitivity | 41 | `41_lead_tests.csv`, `41_feedback_regression.csv`, `41_sensitivity.csv` |
+| Results (The association does not differ by income group) | 38 | `38_income.csv`, `38_income_groups.csv` |
+| Results (Robustness checks), measure of public spending | 22, 21 | `22_level_ladder.csv` |
+| Results (Robustness checks), the pandemic years | 20 | `20_ladder.csv`, `20_dlag_windows.csv` |
+| Results (Robustness checks), zero treatment | 18 | `18_delta_sensitivity.csv` |
+| Results (Robustness checks), missingness and gaps | 25 | `25_*.csv` |
+| Results (Robustness checks), HIV in the sample and in the model | 35 | `35_hiv*.csv` |
+| Results (Robustness checks), the implausible outcome value | 30 | `30_outlier_influence.csv` |
+| Results (Robustness checks) and Supplementary Table S6, cross-sectional dependence, common correlated effects, region-by-year effects | 42 | `42_cd_tests.csv`, `42_cce.csv` |
+| Results (Robustness checks) and Supplementary Table S7, complete death registration, comparison of the two groups | 43 | `43_registration_groups.csv`, `43_registration.csv`, `43_registration_longrun.csv`, `43_registration_compare.csv`, `43_registration_diff.csv` |
+| Methods (Sequence of estimators), dynamic panel diagnostics and the AR(3) rejection | 15, 31 | `gmm_robustness_diagnostics.csv`, `31_ar3_*.csv` |
 | Supplementary Section S1.1, shape features | 02 | `shape_features_post.rds`, `shape_pca_*.csv` |
 | Supplementary Section S1.2, predictive design | 03 | `pls/` |
 | Supplementary Section S1.3, robustness of the design | 09 | `sensitivity_window.csv`, `influence_pls_loo.csv` |
@@ -175,6 +191,7 @@ observations and countries behind each analysis.
 | Supplementary Section S5, clipping and zeros in the simplex | 18 | `18_zero_audit.csv` |
 | Supplementary Section S5, correlations and information criteria | 32 | `32_simplex_ic.csv` |
 | Supplementary Section S6 and Table S2, cross-sectional R2 with and without HIV | 27 | `27_table2.csv` |
+| Supplementary Table S3, the sequence of estimators | 28, from 20, 21, 26 | `28_ladder_impact.csv`, `28_ladder_longrun.csv` |
 | Supplementary Figures S1-S4 | 05 | `figures/FigureS1` to `FigureS4` |
 | Supplementary Figures S5, S6 | 10 | `figures/FigureS5`, `FigureS6` |
 | Supplementary Figures S7-S12 | 28 | `figures/FigureS7` to `FigureS12` |
