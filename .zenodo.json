@@ -1,7 +1,7 @@
 {
-  "title": "Replication data and code for \"Public health financing and life expectancy: Within-country evidence and implications for planning\"",
+  "title": "Replication data and code for \"Short-run bounds and long-run uncertainty in the association between public financing of health and life expectancy\"",
   "upload_type": "dataset",
-  "description": "<p>Data extracts, R code and estimation output behind the tables, figures and estimates of the article \"Public health financing and life expectancy: Within-country evidence and implications for planning\" and of its Supplementary Material. The analysis relates life expectancy at birth to the domestic public share of current health expenditure in an unbalanced panel of 138 countries over 2000-2024, built from World Bank Open Data and the WHO Global Health Expenditure Database. One command (<code>cd R; Rscript run_all.R</code>) regenerates every output from the extracts, with no manual step and no network access; see README.md.</p><p>Code under R/ is released under the MIT licence; data, output and figures under CC BY 4.0 (see LICENSE.txt).</p>",
+  "description": "<p>Data extracts, R code and estimation output behind the tables, figures and estimates of the article \"Short-run bounds and long-run uncertainty in the association between public financing of health and life expectancy\" and of its Supplementary Information. The analysis relates life expectancy at birth to the domestic public share of current health expenditure in an unbalanced panel of 138 countries over 2000-2024, built from World Bank Open Data and the WHO Global Health Expenditure Database. One command (<code>cd R; Rscript run_all.R</code>) regenerates every output from the extracts, with no manual step and no network access; see README.md.</p><p>Code under R/ is released under the MIT licence; data, output and figures under CC BY 4.0 (see LICENSE.txt).</p>",
   "creators": [
     {
       "name": "Gnasso, Agostino",
@@ -42,5 +42,6 @@
       "relation": "isNewVersionOf",
       "scheme": "doi"
     }
-  ]
+  ],
+  "version": "1.2.0"
 }
